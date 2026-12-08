@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+:root {
+  --background: #0b0d12;
+  --foreground: #f2f4f7;
+  --muted-foreground: #a4adbb;
+  --primary: #5b8cff;
+  --primary-foreground: #0b0d12;
+  --accent: #ffd23f;
+  --accent-foreground: #0b0d12;
+  --card: #141821;
+  --card-foreground: #f2f4f7;
+  --border: rgb(242 244 247 / 0.12);
+  --ring: #5b8cff;
+}
+
+@theme inline {
+  --font-sans: var(--font-comfortaa), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
